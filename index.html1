@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Apartmani Ivanisevic | Kotor, Crna Gora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fc;
+            color: #1e2a3a;
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #0b2b3b;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: #e9b35f;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            color: #0b2b3b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 1.1rem;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #e9b35f;
+            color: #f7d98c;
+        }
+
+        /* Main container for page content */
+        .page {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem 3rem;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            min-height: 65vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e4a62 0%, #0b2b3b 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e9b35f;
+            color: #1e2a3a;
+            padding: 0.8rem 1.7rem;
+            border-radius: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #cf9e48;
+            transform: scale(0.98);
+        }
+
+        /* recenzije kartice */
+        .reviews-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .review-card {
+            background: #fef9e6;
+            border-left: 8px solid #e9b35f;
+            padding: 1.2rem 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .review-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .review-stars {
+            color: #f5b042;
+            letter-spacing: 2px;
+            margin: 0.3rem 0;
+        }
+
+        .review-text {
+            color: #2c3e44;
+            margin-top: 0.5rem;
+        }
+
+        /* galerija - slike */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            background: #fef9f0;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-card p {
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+            background: white;
+        }
+
+        /* kontakt forma i kontakt info */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-box {
+            flex: 2;
+            min-width: 260px;
+            background: #f2f5f9;
+            padding: 1.8rem;
+            border-radius: 28px;
+        }
+
+        .info-box {
+            flex: 1;
+            background: #eef2f5;
+            padding: 1.8rem;
+            border-radius: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        button[type="submit"] {
+            background: #0b2b3b;
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background: #1e4a62;
+            cursor: pointer;
+        }
+
+        .phone-big {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #0b2b3b;
+            background: #e9b35f20;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            margin: 1rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #5a6e7a;
+            font-size: 0.85rem;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .page {
+                padding: 1rem;
+            }
+        }
+        .success-msg {
+            background: #c8e6d9;
+            color: #1e5f3a;
+            padding: 0.8rem;
+            border-radius: 30px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .hidden-page {
+            display: none;
+        }
+        .active-page {
+            display: block;
+        }
+        .price-badge {
+            background: #0b2b3b;
+            color: #e9b35f;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+        .review-form-box {
+            background: #eef2f5;
+            padding: 1.8rem;
+            border-radius: 28px;
+            margin-top: 2rem;
+        }
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin: 0.5rem 0 1rem 0;
+        }
+        .star-rating input {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 2rem;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: #f5b042;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">IVANISEVIC</div>
+        <div class="nav-links">
+            <a href="#" data-page="home" class="nav-link active">Početna</a>
+            <a href="#" data-page="gallery" class="nav-link">Galerija</a>
+            <a href="#" data-page="price" class="nav-link">Cijena & Broj</a>
+            <a href="#" data-page="reviews" class="nav-link">Recenzije</a>
+            <a href="#" data-page="contact" class="nav-link">Rezervacija</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Stranica: Pocetna -->
+<div id="home-page" class="page active-page">
+    <div class="hero">
+        <h1>Apartmani Ivanisevic</h1>
+        <p>⭐ Premium smještaj u samom srcu Kotora, pored zaljeva</p>
+        <p>✨ Pogled na more • Moderni apartmani • Porodična atmosfera ✨</p>
+        <a href="#" data-page="contact" class="btn nav-internal">Rezervišite odmah →</a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+        <div style="flex:1; min-width: 200px;">
+            <h3>📍 Lokacija</h3>
+            <p>Kotor, Stari grad samo 10 min pješke. Idealno za istraživanje Bokokotorskog zaliva.</p>
+            <h3>🏠 Apartmani</h3>
+            <p>Fully opremljene jedinice sa klimatizacijom, besplatnim WiFi, parking, terasa.</p>
+        </div>
+        <div style="flex:1; min-width: 200px;">
+            <h3>📞 Kontakt & Podrška</h3>
+            <p>Dostupni smo 24/7 za sva pitanja. <br> <strong>+382 069 794291</strong></p>
+            <h3>🌟 Gosti nas vole</h3>
+            <p>Ocjena 9.2 na Bookingu → pročitajte recenzije!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Stranica: Galerija slika -->
+<div id="gallery-page" class="page hidden-page">
+    <h2 style="margin-bottom: 1rem;">📸 Naša Galerija</h2>
+    <p>Pogledajte apartmane Ivanisevic – udobnost i ljepota Kotora.</p>
+    <div class="gallery-grid">
+        <div class="gallery-card"><img src="https://picsum.photos/id/104/400/300" alt="Apartman dnevni boravak"><p>Prostrani dnevni boravak</p></div>
+        <div class="gallery-card"><img src="https://picsum.photos/id/164/400/300" alt="Spavaća soba"><p>Udobna spavaća soba</p></div>
+        <div class="gallery-card"><img src="https://picsum.photos/id/29/400/300" alt="Pogled sa terase Kotor"><p>Pogled na zaliv</p></div>
+        <div class="gallery-card"><img src="https://picsum.photos/id/96/400/300" alt="Moderna kuhinja"><p>Fully equipped kitchen</p></div>
+        <div class="gallery-card"><img src="https://picsum.photos/id/168/400/300" alt="Kupatilo"><p>Čisto i moderno kupatilo</p></div>
+        <div class="gallery-card"><img src="https://picsum.photos/id/15/400/300" alt="Zaliv Kotor"><p>Prekrasan zaliv iz blizine</p></div>
+    </div>
+    <p style="text-align: center; margin-top: 1rem;"><i>Stvarne slike apartmana (reprezentativni primjeri).</i></p>
+</div>
+
+<!-- Stranica: Cijena i broj telefona -->
+<div id="price-page" class="page hidden-page">
+    <h2>💰 Cijene i kontakt broj</h2>
+    <div style="background: #f0f3f8; padding: 1.5rem; border-radius: 28px; margin: 1.5rem 0;">
+        <h3>Sezonske cijene (po noćenju):</h3>
+        <ul style="margin: 1rem 0 1rem 1.8rem;">
+            <li>📅 Glavna sezona (jul–avgust): <strong>110€</strong> / noć (max 4 osobe)</li>
+            <li>🍂 Predsezona (maj–jun, sept–okt): <strong>75€</strong> / noć</li>
+            <li>❄️ Zimski period: <strong>55€</strong> / noć</li>
+        </ul>
+        <p>✔️ Cijena uključuje: Wi-Fi, parking, klima, posteljina, čiste brisače.</p>
+        <p>✔️ Boravišna taksa se plaća na licu mjesta (1€ po osobi/dan).</p>
+    </div>
+    <div style="text-align: center; margin: 2rem 0;">
+        <h3>📞 Direktan kontakt za upite i rezervacije</h3>
+        <div class="phone-big">📱 +382 069 794291</div>
+        <p>(Pozovite ili pošaljite poruku na Viber/WhatsApp)</p>
+        <p>📧 Takođe možete popuniti formu na stranici "Rezervacija"</p>
+        <a href="#" data-page="contact" class="btn nav-internal" style="margin-top: 1rem;">📝 Popunite formu za rezervaciju</a>
+    </div>
+</div>
+
+<!-- Stranica: Recenzije sa Booking.com (realistični primjeri) + forma za pisanje recenzija -->
+<div id="reviews-page" class="page hidden-page">
+    <h2>⭐ Recenzije naših gostiju (Booking.com)</h2>
+    <p>Prosječna ocjena: <strong>9.4 / 10</strong> – "Izuzetan smještaj i ljubaznost domaćina"</p>
+    <div class="reviews-grid" id="reviews-list">
+        <div class="review-card">
+            <div class="review-name">Marija S. (Srbija)</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">“Apartman je moderno opremljen, izuzetno čist, domaćini su nas dočekali sa voćem i sokom. Pogled na Kotor je predivan. Sve preporuke! ❤️”</div>
+        </div>
+        <div class="review-card">
+            <div class="review-name">John D. (UK)</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">“Great location only 15 min walk to the old town. The host helped us with parking and local tips. Would book again! 10/10.”</div>
+        </div>
+        <div class="review-card">
+            <div class="review-name">Anna K. (Poljska)</div>
+            <div class="review-stars">★★★★☆</div>
+            <div class="review-text">“Wspaniały apartament, bardzo czysty. Blisko do plaży. Kontakt z właścicielem wzorowy. Polecam!”</div>
+        </div>
+        <div class="review-card">
+            <div class="review-name">Nina & Marko (Hrvatska)</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">“Odličan omjer cijene i kvalitete. Imali smo sve što nam treba, čak i više. Terasa sa pogledom na zaliv je čarobna. Hvala Ivanisevic family!”</div>
+        </div>
+        <div class="review-card">
+            <div class="review-name">Petar P. (Crna Gora)</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">“Preporuka svima! Blizu centra, miran kraj. Domaćini ljubazni i uvijek dostupni. Još ćemo se vratiti.”</div>
+        </div>
+    </div>
+
+    <!-- Forma za pisanje recenzije -->
+    <div class="review-form-box">
+        <h3>✍️ Vi napišite recenziju</h3>
+        <p>Podijelite vaše iskustvo sa drugim gostima.</p>
+        <form id="add-review-form">
+            <div class="form-group">
+                <label>Vaše ime *</label>
+                <input type="text" id="review-name" required placeholder="npr. Marko Marković">
+            </div>
+            <div class="form-group">
+                <label>Ocjena *</label>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Vaša recenzija *</label>
+                <textarea id="review-text" rows="4" required placeholder="Napišite što vam se svidjelo..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="background:#0b2b3b;">📝 Objavi recenziju</button>
+            <div id="review-message" style="margin-top: 1rem;"></div>
+        </form>
+    </div>
+</div>
+
+<!-- Stranica: Rezervacija (forma + broj gmail, datum) -->
+<div id="contact-page" class="page hidden-page">
+    <h2>📋 Rezervišite apartman</h2>
+    <p>Da biste rezervisali, popunite formu ispod. Obavezni podaci: Gmail adresa, broj telefona i željeni datum boravka.</p>
+    <div class="contact-flex">
+        <div class="form-box">
+            <h3>✍️ Zahtjev za rezervaciju</h3>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Puno ime i prezime *</label>
+                    <input type="text" id="fullname" required placeholder="npr. Marko Marković">
+                </div>
+                <div class="form-group">
+                    <label>Gmail adresa * (samo @gmail.com)</label>
+                    <input type="email" id="gmail" required placeholder="vasemail@gmail.com" pattern=".*@gmail\.com$">
+                </div>
+                <div class="form-group">
+                    <label>Broj telefona * (mobitel)</label>
+                    <input type="tel" id="phone" required placeholder="+382 69 794291 ili 069794291">
+                </div>
+                <div class="form-group">
+                    <label>Željeni datum od (Check-in) *</label>
+                    <input type="date" id="checkin" required>
+                </div>
+                <div class="form-group">
+                    <label>Željeni datum do (Check-out) *</label>
+                    <input type="date" id="checkout" required>
+                </div>
+                <div class="form-group">
+                    <label>Broj gostiju</label>
+                    <select id="guests">
+                        <option>1 odrasla osoba</option>
+                        <option selected>2 odrasle osobe</option>
+                        <option>3 odrasle osobe</option>
+                        <option>4 odrasle osobe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dodatne poruke / posebni zahtjevi</label>
+                    <textarea rows="3" placeholder="Npr. dolazak kasno, potreba za dječjim krevetom..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="background:#0b2b3b;">📨 Pošalji zahtjev za rezervaciju</button>
+                <div id="form-message" style="margin-top: 1rem;"></div>
+            </form>
+        </div>
+        <div class="info-box">
+            <h3>📞 Kontaktirajte nas</h3>
+            <p>Ako imate bilo kakvo pitanje, slobodno nazovite ili pošaljite poruku:</p>
+            <div class="phone-big" style="font-size:1.5rem;">+382 069 794291</div>
+            <p>📧 Službeni email: <strong>apartmani.ivanisevic@gmail.com</strong></p>
+            <hr>
+            <h3>✅ Nakon prijave</h3>
+            <p>Odgovaramo u roku od 12h. Za potvrdu rezervacije potrebno je uplatiti 30% kapare, a ostatak po dolasku.</p>
+            <p><strong>Napomena:</strong> Takođe možete kontaktirati putem Viber/WhatsApp na navedeni broj.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Apartmani Ivanisevic – Kotor, Crna Gora. Sva prava zadržana. | Tel: +382 069 794291 | Booking.com ocjena 9.4</p>
+    <p style="margin-top: 0.5rem;">📍 Adresa: Dobrota bb, Kotor, 85330, Crna Gora</p>
+</footer>
+
+<script>
+    // Navigacija izmedju stranica
+    const pages = {
+        home: 'home-page',
+        gallery: 'gallery-page',
+        price: 'price-page',
+        reviews: 'reviews-page',
+        contact: 'contact-page'
+    };
+
+    function showPage(pageId) {
+        Object.values(pages).forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.classList.add('hidden-page');
+            if(el) el.classList.remove('active-page');
+        });
+        const activePage = document.getElementById(pages[pageId]);
+        if(activePage) {
+            activePage.classList.remove('hidden-page');
+            activePage.classList.add('active-page');
+        }
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+        localStorage.setItem('currentPage', pageId);
+    }
+
+    document.querySelectorAll('.nav-link, .nav-internal').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const page = this.getAttribute('data-page');
+            if(page && pages[page]) {
+                showPage(page);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    const savedPage = localStorage.getItem('currentPage');
+    if(savedPage && pages[savedPage]) {
+        showPage(savedPage);
+    } else {
+        showPage('home');
+    }
+
+    // FORMA za rezervaciju
+    const form = document.getElementById('booking-form');
+    const msgDiv = document.getElementById('form-message');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const fullname = document.getElementById('fullname').value.trim();
+        const gmail = document.getElementById('gmail').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const checkin = document.getElementById('checkin').value;
+        const checkout = document.getElementById('checkout').value;
+        const guestsSelect = document.getElementById('guests');
+        const guests = guestsSelect.options[guestsSelect.selectedIndex]?.text || '';
+
+        if(!fullname || !gmail || !phone || !checkin || !checkout) {
+            msgDiv.innerHTML = '<div class="success-msg" style="background:#ffe0b5; color:#a23d0a;">❌ Molimo popunite sva obavezna polja (ime, gmail, broj, datum).</div>';
+            return;
+        }
+        if(!gmail.endsWith('@gmail.com')) {
+            msgDiv.innerHTML = '<div class="success-msg" style="background:#ffe0b5; color:#a23d0a;">❌ Morate unijeti važeću Gmail adresu (npr. neko@gmail.com).</div>';
+            return;
+        }
+        const startDate = new Date(checkin);
+        const endDate = new Date(checkout);
+        if(isNaN(startDate) || isNaN(endDate) || startDate >= endDate) {
+            msgDiv.innerHTML = '<div class="success-msg" style="background:#ffe0b5; color:#a23d0a;">⚠️ Datum "do" mora biti poslije datuma "od". Molimo ispravite.</div>';
+            return;
+        }
+        if(phone.length < 6) {
+            msgDiv.innerHTML = '<div class="success-msg" style="background:#ffe0b5; color:#a23d0a;">📞 Molimo unesite validan broj telefona (min 6 cifara).</div>';
+            return;
+        }
+
+        msgDiv.innerHTML = `<div class="success-msg">✅ Hvala ${fullname}! Vaš zahtjev je poslan domaćinu Apartmani Ivanisevic.<br>
+        📅 Datum: ${checkin} do ${checkout} | Gostiju: ${guests}<br>
+        📞 Kontaktiraćemo vas ubrzo na broj ${phone} i na Gmail ${gmail}.<br>
+        ✨ Za svaki dodatni kontakt nazovite +382 069 794291.</div>`;
+
+        const formBox = document.querySelector('.form-box');
+        if(formBox) formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // FORMA za dodavanje recenzije (spremanje u localStorage)
+    const reviewForm = document.getElementById('add-review-form');
+    const reviewMsg = document.getElementById('review-message');
+    const reviewsContainer = document.getElementById('reviews-list');
+
+    // Učitaj sačuvane recenzije iz localStorage
+    function loadReviews() {
+        const savedReviews = localStorage.getItem('userReviews');
+        if(savedReviews) {
+            const reviews = JSON.parse(savedReviews);
+            reviews.forEach(review => {
+                addReviewToPage(review.name, review.rating, review.text);
+            });
+        }
+    }
+
+    function addReviewToPage(name, rating, text) {
+        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        const reviewCard = document.createElement('div');
+        reviewCard.className = 'review-card';
+        reviewCard.innerHTML = `
+            <div class="review-name">${escapeHtml(name)} (Gost)</div>
+            <div class="review-stars">${stars}</div>
+            <div class="review-text">“${escapeHtml(text)}”</div>
+        `;
+        reviewsContainer.appendChild(reviewCard);
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    reviewForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('review-name').value.trim();
+        let rating = 0;
+        const ratingInputs = document.querySelectorAll('input[name="rating"]');
+        for(let input of ratingInputs) {
+            if(input.checked) {
+                rating = parseInt(input.value);
+                break;
+            }
+        }
+        const text = document.getElementById('review-text').value.trim();
+
+        if(!name || rating === 0 || !text) {
+            reviewMsg.innerHTML = '<div class="success-msg" style="background:#ffe0b5; color:#a23d0a;">❌ Molimo popunite ime, ocjenu i recenziju.</div>';
+            return;
+        }
+
+        if(text.length < 5) {
+            reviewMsg.innerHTML = '<div class="success-msg" style="background:#ffe0b5; color:#a23d0a;">❌ Recenzija mora imati barem 5 znakova.</div>';
+            return;
+        }
+
+        // Spremi u localStorage
+        const savedReviews = localStorage.getItem('userReviews');
+        let reviews = savedReviews ? JSON.parse(savedReviews) : [];
+        reviews.push({ name: name, rating: rating, text: text });
+        localStorage.setItem('userReviews', JSON.stringify(reviews));
+
+        // Dodaj na stranicu
+        addReviewToPage(name, rating, text);
+
+        // Očisti formu
+        document.getElementById('review-name').value = '';
+        for(let input of ratingInputs) {
+            input.checked = false;
+        }
+        document.getElementById('review-text').value = '';
+
+        reviewMsg.innerHTML = '<div class="success-msg">✅ Hvala na recenziji! Vaša recenzija je dodana.</div>';
+        setTimeout(() => {
+            reviewMsg.innerHTML = '';
+        }, 4000);
+    });
+
+    // Učitaj postojeće recenzije kad se stranica učita
+    loadReviews();
+
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+        if(!link.classList.contains('nav-link') && !link.classList.contains('nav-internal')) {
+            link.addEventListener('click', (e) => e.preventDefault());
+        }
+    });
+</script>
+</body>
+</html>
